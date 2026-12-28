@@ -15,6 +15,9 @@ gimbal.close()
 gimbal.attitude   // pan, tilt, orientation; null while disconnected
 gimbal.battery    // percent
 gimbal.standby    // motors off
+
+gimbal.smooth = true              // 40 packets a second and not 20
+gimbal.beforeSend = { ... }       // a move() in here leaves at once, for motion that must be on time
 ```
 
 Call it from the main thread. The app has to hold `BLUETOOTH_CONNECT` on Android 12 and up.

@@ -78,6 +78,20 @@ public class OsmoMobile(
     private var speed: ByteArray? = null
     private var ticksToResend = 0
 
+    /**
+     * Called right before each packet leaves, every [TICK_MS] ms, or half of that when [smooth]. A [move] from in here goes out at once and not up to
+     * a tick later, which matters when the timing does.
+     */
+    public var beforeSend: (() -> Unit)? = null
+
+    /** Twice as many packets, for motion that has to be smooth. Costs battery on both sides. */
+    public var smooth: Boolean = false
+        set(value) {
+            if (field == value) return
+            field = value
+            gatt?.requestConnectionPriority(if (value) BluetoothGatt.CONNECTION_PRIORITY_HIGH else BluetoothGatt.CONNECTION_PRIORITY_BALANCED)
+        }
+
     /** Connects when the gimbal is around, and again after it was switched off. */
     public fun open() {
         if (gatt != null) return
@@ -140,7 +154,8 @@ public class OsmoMobile(
     }
 
     private fun tick() {
-        timers.postDelayed(::tick, TICK_MS)
+        timers.postDelayed(::tick, if (smooth) TICK_MS / 2 else TICK_MS)
+        beforeSend?.invoke()
         val moving = speed.takeIf { --ticksToResend < 0 }
         val packet = once.firstOrNull() ?: moving ?: return
         if (!write(packet)) {
