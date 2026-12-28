@@ -14,6 +14,14 @@ class PacketsTest {
         assertEquals("551504a90204010000040c24fa00000000800a049e", Packets.move(-150f, 0f).toHex())
     }
 
+    /** Up is positive for whoever calls, and the gimbal counts it down in speeds only. */
+    @Test
+    fun upIsPositiveInBothCommands() {
+        fun pitch(packet: ByteArray) = packet.toHex().substring(30, 34)
+        assertEquals("9cff", pitch(Packets.move(0f, 10f)))
+        assertEquals("6400", pitch(Packets.turn(0f, 10f, 1f)))
+    }
+
     @Test
     fun rollPackets() {
         assertEquals("550f04a20204010000043a0000f091", Packets.roll(Orientation.LANDSCAPE).toHex())

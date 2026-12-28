@@ -15,8 +15,8 @@ internal object Packets {
     private const val RELATIVE = 0x04
     private const val BY_SPEED = 0x80
 
-    /** Runs for one second unless replaced. The order is yaw, roll, pitch, and roll is ignored. */
-    fun move(yaw: Float, pitch: Float) = command(SPEED, tenths(yaw) + i16(0) + tenths(pitch) + bytes(BY_SPEED, 10))
+    /** Runs for one second unless replaced. The order is yaw, roll, pitch, and roll is ignored. Only here the gimbal counts pitch down. */
+    fun move(yaw: Float, pitch: Float) = command(SPEED, tenths(yaw) + i16(0) + tenths(-pitch) + bytes(BY_SPEED, 10))
 
     fun turn(yaw: Float, pitch: Float, seconds: Float) =
         command(ANGLE, tenths(yaw) + i16(0) + tenths(pitch) + bytes(RELATIVE, (seconds * 10).roundToInt().coerceIn(1, 255)))

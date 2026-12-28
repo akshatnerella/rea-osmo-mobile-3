@@ -46,5 +46,6 @@ Examples:
 ## Seen on the real thing
 
 - Position, battery and status reports arrive about once a second.
+- Signs: yaw is positive to the right in both commands. Pitch is positive **down** in the speed command `0C`, but positive **up** in the angle command `14` and in the tilt report. The library turns the first one around, so up is positive everywhere.
 - In standby, writes succeed and nothing moves. `04/0D` and `04/4C` with `02 00` did not wake it. The M button does.
 - The "motors protected" bit was set while the gimbal was overloaded and in standby, and cleared later. What exactly sets it is not known.

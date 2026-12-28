@@ -20,6 +20,8 @@ gimbal.smooth = true              // 40 packets a second and not 20
 gimbal.beforeSend = { ... }       // a move() in here leaves at once, for motion that must be on time
 ```
 
+Right and up are positive everywhere: in `move`, in `turn` and in `attitude`. Right is as seen by the front camera, and up is the screen leaning back.
+
 Call it from the main thread. The app has to hold `BLUETOOTH_CONNECT` on Android 12 and up.
 
 ## Add it to a project

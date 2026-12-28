@@ -107,7 +107,7 @@ public class OsmoMobile(
         forget()
     }
 
-    /** Turns at this many degrees per second until told otherwise. */
+    /** Turns at this many degrees per second until told otherwise. Right and up are positive. */
     public fun move(yaw: Float = 0f, pitch: Float = 0f) {
         if (yaw == 0f && pitch == 0f) return stop()
         if (attitude == null) return
@@ -122,7 +122,7 @@ public class OsmoMobile(
         once += Packets.move(0f, 0f)
     }
 
-    /** Turns by this many degrees, taking [seconds]. Replaces a running [move]. */
+    /** Turns by this many degrees, taking [seconds]. Right and up are positive. Replaces a running [move]. */
     public fun turn(yaw: Float = 0f, pitch: Float = 0f, seconds: Float) {
         if (attitude == null) return
         speed = null
